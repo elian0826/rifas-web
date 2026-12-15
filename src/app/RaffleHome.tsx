@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import CampaignHero from "@/components/storefront/CampaignHero";
 import ReservationConfirmation from "@/components/storefront/ReservationConfirmation";
 import BuyerDetailsForm from "@/components/storefront/BuyerDetailsForm";
@@ -52,6 +52,14 @@ export default function RaffleHome() {
   const [buyer, setBuyer] = useState({ name: "", phone: "" });
   const [reservationError, setReservationError] = useState("");
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const [showLimitModal, setShowLimitModal] = useState(false);
+
+  useEffect(() => {
+    if (!showLimitModal) return;
+    function onKeyDown(event: KeyboardEvent) { if (event.key === "Escape") setShowLimitModal(false); }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showLimitModal]);
   const [confirmation, setConfirmation] = useState<Confirmation>(null);
   const [paymentReported, setPaymentReported] = useState(false);
   const { raffles, tickets, activeRaffleId, setActiveRaffleId, selectedNumbers, setSelectedNumbers, changedNumbers, availabilityByRaffle, loadingRaffles, loadingTickets, raffleError, refreshTickets } = usePublicRaffleInventory();
@@ -89,7 +97,7 @@ export default function RaffleHome() {
       return;
     }
     if (currentAvailable.length >= Number(raffle?.max_por_persona ?? 0)) {
-      setFeedback({ kind: "error", message: `Puedes elegir máximo ${raffle?.max_por_persona} números por persona.` });
+      setShowLimitModal(true);
       return;
     }
     setSelectedNumbers([...currentAvailable, number].sort((a, b) => a - b));
@@ -289,6 +297,17 @@ export default function RaffleHome() {
             <div><LockKeyhole size={20} /><span><b>Pago confiable</b><small>Nequi al titular configurado</small></span></div>
           </section>
           <footer className="site-footer"><Link className="brand-lockup footer-brand" href="/"><span className="brand-mark"><span>AA</span></span><span className="brand-name">aura <b>{BRAND_FULL}</b></span></Link><span>Hecho con cariño para compartir buena suerte. <b>Colombia</b></span><Link href="/admin">Panel de administración</Link></footer>
+
+          {showLimitModal && <div className="store-limit-overlay" role="dialog" aria-modal="true" aria-label="Límite de selección" onClick={() => setShowLimitModal(false)}>
+            <div className="store-limit-modal" onClick={(event) => event.stopPropagation()}>
+              <button type="button" className="store-limit-close" aria-label="Cerrar" onClick={() => setShowLimitModal(false)}><X size={18} /></button>
+              <div className="store-limit-icon" aria-hidden="true"><BadgeCheck size={22} /></div>
+              <p className="store-limit-eyebrow">LÍMITE POR PERSONA</p>
+              <h3 className="store-limit-title">Puedes elegir máximo 10 números por persona</h3>
+              <p className="store-limit-copy">Ya seleccionaste el máximo permitido. Si quieres cambiar alguno, desmarca un número y luego elige otro.</p>
+              <button type="button" className="store-limit-btn" onClick={() => setShowLimitModal(false)}>Entendido</button>
+            </div>
+          </div>}
         </>
       )}
     </div>

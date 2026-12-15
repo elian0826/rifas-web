@@ -92,6 +92,23 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
   const [allOrders, setAllOrders] = useState<Order[]>([]);
   const [tickets, setTickets] = useState<RaffleTicket[]>([]);
   const [view, setView] = useState<View>(initialView);
+
+  useEffect(() => { setView(initialView); }, [initialView]);
+  useEffect(() => {
+    if (initialView === "clients") void refreshAllOrders();
+  }, [initialView]);
+  useEffect(() => {
+    if (initialView !== "raffle" || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("nuevo") === "1") {
+      setEditing(null);
+      setDraft({ ...emptyRaffle });
+      setPendingImageDeletes([]);
+      setExpandedEventId(null);
+      window.history.replaceState(null, "", "/admin/eventos");
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialView]);
   const [editing, setEditing] = useState<Raffle | null>(null);
   const [draft, setDraft] = useState<RaffleDraft>({ ...emptyRaffle });
   const [loadingData, setLoadingData] = useState(false);
@@ -102,6 +119,11 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
   const [uploading, setUploading] = useState<"logo_url" | "banner_agotado_url" | "">("");
   const [pendingImageDeletes, setPendingImageDeletes] = useState<string[]>([]);
   const [notice, setNotice] = useState<Notice>(null);
+  useEffect(() => {
+    if (!notice || notice.kind !== "success") return;
+    const t = window.setTimeout(() => setNotice(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [notice]);
   const [dayFilter, setDayFilter] = useState<DayFilter>("today");
   const [customDay, setCustomDay] = useState("");
   const [todayKey, setTodayKey] = useState("");
@@ -580,20 +602,33 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
   if (!identity) return <AdminLogin email={email} password={password} loading={loginLoading} error={notice?.text ?? ""} onEmailChange={setEmail} onPasswordChange={setPassword} onSubmit={(event) => void handleSignIn(event)} />;
 
   return <main className="admin-shell">
-    <aside className="admin-sidebar">
-      <Link className="admin-brand" href="/"><span className="admin-brand-mark">AA</span><span>aura <b>{BRAND_NAME.toLowerCase()}</b></span></Link>
-      <div className="sidebar-label">GESTIÓN</div>
-      <button className={`sidebar-link ${view === "orders" ? "active" : ""}`} type="button" onClick={() => setView("orders")}><TrendingUp size={17} /> Operación {pendingCount > 0 && <span className="sidebar-count">{pendingCount}</span>}</button>
-      <button className={`sidebar-link ${view === "clients" ? "active" : ""}`} type="button" onClick={() => { setView("clients"); void refreshAllOrders(); }}><UserRound size={17} /> Clientes</button>
-      <button className={`sidebar-link ${view === "raffle" ? "active" : ""}`} type="button" onClick={() => { setView("raffle"); setExpandedEventId(null); setEditing(null); setDraft({ ...emptyRaffle }); setPendingImageDeletes([]); }}><ShieldCheck size={17} /> Eventos</button>
-      <button className={`sidebar-link ${view === "tickets" ? "active" : ""}`} type="button" onClick={() => { setView("tickets"); setEditing(null); }}><Ticket size={17} /> Boletas</button>
-      <button className="sidebar-link" type="button" onClick={startCreate}><Plus size={17} /> Nuevo evento</button>
+            <aside className="admin-sidebar">
+      <div className="sidebar-brand">
+        <span className="sidebar-logo shrink-0" aria-hidden="true">AA</span>
+        <div className="sidebar-brand-copy min-w-0">
+          <div className="sidebar-brand-name-row">
+            <b className="sidebar-brand-name">{BRAND_NAME}</b>
+            <span className="sidebar-admin-badge">ADMIN</span>
+          </div>
+          <small className="sidebar-brand-sub">GESTIÓN</small>
+        </div>
+      </div>
+      <div className="sidebar-label">NAVEGACIÓN</div>
+      <button className={`sidebar-link ${view === "orders" ? "active" : ""}`} type="button" onClick={() => { setView("orders"); window.history.replaceState(null, "", "/admin"); }}><TrendingUp size={17} /> Operación {pendingCount > 0 && <span className="sidebar-count">{pendingCount}</span>}</button>
+      <button className={`sidebar-link ${view === "clients" ? "active" : ""}`} type="button" onClick={() => { setView("clients"); void refreshAllOrders(); window.history.replaceState(null, "", "/admin/clientes"); }}><UserRound size={17} /> Clientes</button>
+      <button className={`sidebar-link ${view === "raffle" ? "active" : ""}`} type="button" onClick={() => { setView("raffle"); setExpandedEventId(null); setEditing(null); setDraft({ ...emptyRaffle }); setPendingImageDeletes([]); window.history.replaceState(null, "", "/admin/eventos"); }}><ShieldCheck size={17} /> Eventos</button>
+      <button className={`sidebar-link ${view === "tickets" ? "active" : ""}`} type="button" onClick={() => { setView("tickets"); setEditing(null); window.history.replaceState(null, "", "/admin/boletas"); }}><Ticket size={17} /> Boletas</button>
+      <button className="sidebar-link" type="button" onClick={() => { startCreate(); window.history.replaceState(null, "", "/admin/eventos?nuevo=1"); }}><Plus size={17} /> Nuevo evento</button>
       <div className="sidebar-bottom"><Link href="/"><ArrowLeft size={15} /> Ver sitio público</Link><button type="button" onClick={() => void handleSignOut()}><LogOut size={15} /> Cerrar sesión</button></div>
     </aside>
     <section className="admin-main">
       <header className="admin-topbar"><div className="admin-breadcrumb">{BRAND_NAME.toUpperCase()} <span>/</span> {view === "clients" ? "CLIENTES" : view === "orders" ? "OPERACIÓN" : view === "tickets" ? "BOLETAS" : "EVENTOS"}</div><div className="admin-user"><span className="admin-live-pill"><Radio size={13} /> En vivo</span><span className="admin-user-dot">{identity.email?.slice(0, 1).toUpperCase() ?? "A"}</span><span>{identity.email}</span><button aria-label="Cerrar sesión" title="Cerrar sesión" onClick={() => void handleSignOut()}><LogOut size={16} /></button></div></header>
       <div className="admin-workspace">
-        {notice && <div className={`admin-notice ${notice.kind}`} role="status">{notice.kind === "success" ? <Check size={15} /> : <CircleAlert size={15} />}{notice.text}<button type="button" onClick={() => setNotice(null)} aria-label="Cerrar aviso"><X size={14} /></button></div>}
+        {notice && <div className={`admin-toast admin-notice ${notice.kind}`} role="status" aria-live="polite">
+          <span className="admin-toast-icon">{notice.kind === "success" ? <Check size={16} /> : <CircleAlert size={16} />}</span>
+          <div className="admin-toast-body"><strong>{notice.kind === "success" ? "Listo" : "No se pudo completar"}</strong><p>{notice.text}</p></div>
+          <button type="button" className="admin-toast-close" onClick={() => setNotice(null)} aria-label="Cerrar aviso"><X size={14} /></button>
+        </div>}
         {view === "orders" ? <>
           <div className="admin-page-head"><div><p className="admin-eyebrow">OPERACIÓN DIARIA · TIEMPO REAL</p><h1>Dashboard de eventos<span>.</span></h1><p className="admin-page-sub">Controla ocupación, pagos y reservas del evento seleccionado con actualización en vivo.</p></div><button className="admin-outline-button" type="button" onClick={() => void refreshOrders()} disabled={(!selectedRaffleId || (showAllRaffles && rafflesForDay.length === 0)) || loadingData}><RefreshCw size={15} className={loadingData ? "spin" : ""} /> Actualizar</button></div>
 
@@ -752,29 +787,38 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
         })()}
       </div>
     </section>
-    {pendingFinalize && <div className="admin-release-overlay" role="dialog" aria-modal="true" aria-label="Confirmar finalización de evento" onClick={() => { if (!finalizing) setPendingFinalize(null); }}>
-      <section className="admin-release-modal" onClick={(event) => event.stopPropagation()}>
-        <div className="admin-release-head">
-          <div>
-            <p className="admin-eyebrow">FINALIZAR EVENTO</p>
-            <h3>Confirmar cierre seguro<span>.</span></h3>
-            <p className="admin-page-sub">Solo los números con pago confirmado entrarán en juego. Los no pagados se rechazarán/liberarán automáticamente.</p>
+    {pendingFinalize && <div className="admin-release-overlay" role="dialog" aria-modal="true" aria-label="Confirmar cierre de evento" onClick={() => { if (!finalizing) setPendingFinalize(null); }}>
+      <section className="admin-release-modal admin-release-modal--confirm admin-finalize-modal" onClick={(event) => event.stopPropagation()}>
+        <button type="button" className="admin-modal-close admin-modal-close--floating" disabled={finalizing} onClick={() => { if (!finalizing) setPendingFinalize(null); }} aria-label="Cerrar"><X size={18} /></button>
+        <div className="admin-confirm-emblem admin-confirm-emblem--finalize" aria-hidden="true"><ShieldCheck size={22} /></div>
+        <p className="admin-eyebrow admin-confirm-eyebrow">FINALIZAR EVENTO</p>
+        <h3 className="admin-confirm-title">Confirmar cierre seguro<span>.</span></h3>
+        <p className="admin-confirm-copy">Solo los números con pago confirmado entrarán en juego. Los no pagados se liberarán automáticamente.</p>
+
+        <div className="admin-finalize-summary">
+          <div className="admin-finalize-summary-item">
+            <span className="admin-finalize-summary-label">Evento</span>
+            <strong className="admin-finalize-summary-value">{pendingFinalize.title}</strong>
           </div>
-          <button type="button" className="admin-modal-close" onClick={() => { if (!finalizing) setPendingFinalize(null); }} aria-label="Cerrar"><X size={18} /></button>
+          <div className="admin-finalize-summary-item">
+            <span className="admin-finalize-summary-label">Órdenes pendientes</span>
+            <strong className="admin-finalize-summary-value is-number">{pendingFinalize.pendingOrders}</strong>
+          </div>
+          <div className="admin-finalize-summary-item">
+            <span className="admin-finalize-summary-label">Boletas reservadas (sin pago)</span>
+            <strong className="admin-finalize-summary-value is-number">{pendingFinalize.reservedTickets}</strong>
+          </div>
         </div>
-        <div className="admin-release-meta">
-          <span><b>Evento:</b> {pendingFinalize.title}</span>
-          <span><b>Órdenes pendientes:</b> {pendingFinalize.pendingOrders}</span>
-          <span><b>Boletas reservadas (sin pago):</b> {pendingFinalize.reservedTickets}</span>
-        </div>
-        <div className="admin-finalize-warning">
+
+        <div className={`admin-finalize-note ${(pendingFinalize.pendingOrders > 0 || pendingFinalize.reservedTickets > 0) ? "is-warning" : "is-clean"}`}>
           {pendingFinalize.pendingOrders > 0 || pendingFinalize.reservedTickets > 0
-            ? <p><b>Se aplicará limpieza automática:</b> {pendingFinalize.pendingOrders} orden(es) pendiente(s) pasarán a <b>expirada/liberada</b> y {pendingFinalize.reservedTickets} boleta(s) reservada(s) volverán a <b>libre</b> (se quitará la orden asociada). Las boletas pagadas quedarán intactas.</p>
+            ? <p><b>Se aplicará limpieza automática:</b> {pendingFinalize.pendingOrders} orden(es) pendiente(s) pasarán a <b>expirada/liberada</b> y {pendingFinalize.reservedTickets} boleta(s) reservada(s) volverán a <b>libre</b>. Las boletas pagadas quedarán intactas.</p>
             : <p>No hay órdenes pendientes ni boletas reservadas sin pago. El evento se marcará como finalizado.</p>}
         </div>
-        <div className="admin-release-actions">
-          <button type="button" className="admin-primary-button" disabled={finalizing} onClick={() => void confirmFinalizeRaffle()}>{finalizing ? <><LoaderCircle size={15} className="spin" /> Finalizando...</> : "Sí, finalizar evento"}</button>
+
+        <div className="admin-release-actions admin-release-actions--center">
           <button type="button" className="admin-outline-button" disabled={finalizing} onClick={() => setPendingFinalize(null)}>Cancelar</button>
+          <button type="button" className="admin-primary-button admin-finalize-confirm-btn" disabled={finalizing} onClick={() => void confirmFinalizeRaffle()}>{finalizing ? <><LoaderCircle size={15} className="spin" /> Finalizando...</> : "Sí, finalizar evento"}</button>
         </div>
       </section>
     </div>}

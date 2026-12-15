@@ -46,7 +46,10 @@ export default function TicketPicker({
         const status = statuses.get(number) ?? "reservado";
         const isSelected = selected.includes(number);
         const statusLabel = status === "libre" ? "disponible" : status === "reservado" ? "reservado" : "vendido";
-        return <button key={number} type="button" className={`ticket-number ${status} ${isSelected ? "selected" : ""} ${changedNumbers.includes(number) ? "realtime-updated" : ""}`} disabled={status !== "libre" || loading} onClick={() => onToggle(number)} aria-label={`Número ${formatTicketNumber(number)}, ${isSelected ? "seleccionado" : statusLabel}`} aria-pressed={isSelected}>{isSelected ? <Check size={15} /> : formatTicketNumber(number)}</button>;
+                const isPaid = status === "pagado";
+        return <button key={number} type="button" className={`ticket-number ${status} ${isSelected ? "selected" : ""} ${changedNumbers.includes(number) ? "realtime-updated" : ""}`} disabled={status !== "libre" || loading} onClick={() => onToggle(number)} aria-label={`Número ${formatTicketNumber(number)}, ${isSelected ? "seleccionado" : statusLabel}`} aria-pressed={isSelected}>
+          {isSelected ? <Check size={15} /> : <span className="ticket-number-inner"><span className="ticket-number-value">{formatTicketNumber(number)}</span>{isPaid && <span className="ticket-paid-mark" aria-hidden="true">✓</span>}</span>}
+        </button>;
       })}
     </div>
     <div className="ticket-selection-mobile-summary"><span>{selected.length} seleccionados</span><b>{formatCop(total)}</b></div>
