@@ -28,7 +28,7 @@ import type { Order, Raffle, RaffleDraft, Ticket as RaffleTicket } from "@/domai
 import { DEFAULT_RULES_TEXT } from "@/domain/entities/raffle";
 import { errorMessage } from "@/lib/errors";
 import { raffleDraftSchema } from "@/domain/rules/schemas";
-import { formatCop } from "@/lib/formatters";
+import { formatCop, formatScheduleLabel } from "@/lib/formatters";
 import { BRAND_FULL, BRAND_NAME, getPrizeLabel } from "@/lib/brand";
 import { DEFAULT_AURA_TITULAR, DEFAULT_AURA_WHATSAPP } from "@/features/whatsapp/services/messages";
 import { isReservationExpired } from "@/domain/rules/raffle-rules";
@@ -46,6 +46,8 @@ const emptyRaffle: RaffleDraft = {
   tipo_premio: "dinero",
   premio_descripcion: "",
   loteria_hora: "",
+  hora_inicio: "",
+  hora_fin: "",
   precio_numero: 7000,
   max_por_persona: 20,
   premio_total: 0,
@@ -449,7 +451,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
       setRaffles((current) => editing ? current.map((raffle) => raffle.id === saved.id ? saved : raffle) : [saved, ...current]);
       setSelectedRaffleId(saved.id);
       setEditing(saved);
-      setDraft({ ...saved });
+      setDraft({ ...saved, hora_inicio: saved.hora_inicio ?? "", hora_fin: saved.hora_fin ?? "" });
       setExpandedEventId(saved.id);
       const deleteResults = await Promise.allSettled(pendingImageDeletes.map((url) => deleteRaffleImageFile(url)));
       const deleteFailed = deleteResults.some((result) => result.status === "rejected");
@@ -472,7 +474,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
       setRaffles((current) => current.map((raffle) => raffle.id === finalized.id ? finalized : raffle));
       setSelectedRaffleId(finalized.id);
       setEditing(finalized);
-      setDraft({ ...finalized });
+      setDraft({ ...finalized, hora_inicio: finalized.hora_inicio ?? "", hora_fin: finalized.hora_fin ?? "" });
       setExpandedEventId(finalized.id);
       setPendingFinalize(null);
       // keep current view (events editor) so admin sees updated state
@@ -601,10 +603,10 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
   if (!isSupabaseConfigured()) return <main className="admin-auth-page"><Link className="admin-back" href="/"><ArrowLeft size={15} /> Volver a la página</Link><section className="admin-auth-box"><span className="admin-brand-mark">AA</span><p className="admin-eyebrow">PANEL PRIVADO</p><h1>Conecta Supabase<span>.</span></h1><p>Agrega las variables públicas de Supabase para administrar los eventos de {BRAND_NAME}.</p><div className="admin-setup-note">NEXT_PUBLIC_SUPABASE_URL<br />NEXT_PUBLIC_SUPABASE_ANON_KEY</div></section></main>;
   if (!identity) return <AdminLogin email={email} password={password} loading={loginLoading} error={notice?.text ?? ""} onEmailChange={setEmail} onPasswordChange={setPassword} onSubmit={(event) => void handleSignIn(event)} />;
 
-  return <main className="admin-shell">
+  return <main className="admin-shell auri-fondo-claro-3d">
             <aside className="admin-sidebar">
       <div className="sidebar-brand">
-        <span className="sidebar-logo shrink-0" aria-hidden="true">AA</span>
+        <span className="sidebar-logo auri-3d-logo shrink-0" aria-hidden="true">AA</span>
         <div className="sidebar-brand-copy min-w-0">
           <div className="sidebar-brand-name-row">
             <b className="sidebar-brand-name">{BRAND_NAME}</b>
@@ -630,13 +632,13 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
           <button type="button" className="admin-toast-close" onClick={() => setNotice(null)} aria-label="Cerrar aviso"><X size={14} /></button>
         </div>}
         {view === "orders" ? <>
-          <div className="admin-page-head"><div><p className="admin-eyebrow">OPERACIÓN DIARIA · TIEMPO REAL</p><h1>Dashboard de eventos<span>.</span></h1><p className="admin-page-sub">Controla ocupación, pagos y reservas del evento seleccionado con actualización en vivo.</p></div><button className="admin-outline-button" type="button" onClick={() => void refreshOrders()} disabled={(!selectedRaffleId || (showAllRaffles && rafflesForDay.length === 0)) || loadingData}><RefreshCw size={15} className={loadingData ? "spin" : ""} /> Actualizar</button></div>
+          <div className="admin-page-head"><div><p className="admin-eyebrow">OPERACIÓN DIARIA · TIEMPO REAL</p><h1>Dashboard de eventos<span>.</span></h1><p className="admin-page-sub">Controla ocupación, pagos y reservas del evento seleccionado con actualización en vivo.</p></div><button className="admin-outline-button auri-3d-btn" type="button" onClick={() => void refreshOrders()} disabled={(!selectedRaffleId || (showAllRaffles && rafflesForDay.length === 0)) || loadingData}><RefreshCw size={15} className={loadingData ? "spin" : ""} /> Actualizar</button></div>
 
           <div className="admin-metrics-grid">
-            <article className="admin-metric-card"><span>EVENTOS (FILTRO)</span><b>{rafflesForDay.length}</b><small>{selectedDay ? `Día ${selectedDay}` : "Todos los días"}</small></article>
-            <article className="admin-metric-card"><span>OCUPACIÓN (00–99)</span><b>{soldPercent}%</b><small>{ticketCounts.pagadas} pagadas · {ticketCounts.reservadas} reservadas · {ticketCounts.libres} libres</small><div className="admin-progress"><i style={{ width: `${occupiedPercent}%` }} /></div></article>
-            <article className="admin-metric-card"><span>CONFIRMADO</span><b>{formatCop(paidTotal)}</b><small>{paidOrders.length} órdenes pagadas</small></article>
-            <article className="admin-metric-card"><span>PENDIENTE (VIGENTE + VENCIDA)</span><b>{formatCop(pendingActiveTotal + pendingExpiredTotal)}</b><small>{pendingActiveOrders.length} vigente(s) por confirmar ({formatCop(pendingActiveTotal)}){pendingExpiredOrders.length > 0 ? ` · ${pendingExpiredOrders.length} vencida(s) pendiente(s) (${formatCop(pendingExpiredTotal)})` : ""}</small></article>
+            <article className="admin-metric-card"><span>EVENTOS (FILTRO)</span><b>{rafflesForDay.length}</b><small>{selectedDay ? `Día ${selectedDay}` : "Todos los días"}</small><div className="admin-progress auri-barra-track-3d"><i className="auri-barra-fill-3d" style={{ width: `${rafflesForDay.length > 0 ? 100 : 0}%` }} /></div></article>
+            <article className="admin-metric-card"><span>OCUPACIÓN (00-99)</span><b>{soldPercent}%</b><small>{ticketCounts.pagadas} pagadas · {ticketCounts.reservadas} reservadas · {ticketCounts.libres} libres</small><div className="admin-progress auri-barra-track-3d"><i className="auri-barra-fill-3d" style={{ width: `${occupiedPercent}%` }} /></div></article>
+            <article className="admin-metric-card"><span>CONFIRMADO</span><b>{formatCop(paidTotal)}</b><small>{paidOrders.length} órdenes pagadas</small><div className="admin-progress auri-barra-track-3d"><i className="auri-barra-fill-3d" style={{ width: `${(paidTotal + pendingActiveTotal + pendingExpiredTotal) > 0 ? Math.round((paidTotal / (paidTotal + pendingActiveTotal + pendingExpiredTotal)) * 100) : 0}%` }} /></div></article>
+            <article className="admin-metric-card"><span>PENDIENTE (VIGENTE + VENCIDA)</span><b>{formatCop(pendingActiveTotal + pendingExpiredTotal)}</b><small>{pendingActiveOrders.length} vigente(s) por confirmar ({formatCop(pendingActiveTotal)}){pendingExpiredOrders.length > 0 ? ` · ${pendingExpiredOrders.length} vencida(s) pendiente(s) (${formatCop(pendingExpiredTotal)})` : ""}</small><div className="admin-progress auri-barra-track-3d"><i className="auri-barra-fill-3d" style={{ width: `${(paidTotal + pendingActiveTotal + pendingExpiredTotal) > 0 ? Math.round(((pendingActiveTotal + pendingExpiredTotal) / (paidTotal + pendingActiveTotal + pendingExpiredTotal)) * 100) : 0}%` }} /></div></article>
           </div>
 
           <div className="orders-toolbar admin-day-toolbar">
@@ -650,7 +652,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
             {dayFilter === "custom" && <label className="draw-picker">FECHA<input type="date" value={customDay} onChange={(event) => setCustomDay(event.target.value)} /></label>}
             <label className="draw-picker">EVENTO<select value={selectedRaffleId} onChange={(event) => setSelectedRaffleId(event.target.value)} disabled={!rafflesForDay.length}><option value="">{rafflesForDay.length ? "Selecciona un evento" : "Sin eventos en este día"}</option>{rafflesForDay.map((raffle) => <option value={raffle.id} key={raffle.id}>{raffle.titulo}</option>)}</select></label>
             <label className="draw-picker admin-search-picker"><Search size={14} /> BUSCAR<input value={buyerQuery} onChange={(event) => setBuyerQuery(event.target.value)} placeholder="Nombre, teléfono o número" /></label>
-            <button className="admin-primary-button compact" type="button" onClick={startCreate}><Plus size={15} /> Nuevo evento</button>
+            <button className="admin-primary-button compact auri-3d-btn" type="button" onClick={startCreate}><Plus size={15} /> Nuevo evento</button>
           </div>
 
 
@@ -686,17 +688,17 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
           </div>
           <div className="orders-table-wrap"><table className="orders-table admin-clients-table"><thead><tr><th>CLIENTE</th><th>EVENTOS / NÚMEROS POR ORDEN</th><th>ÓRDENES</th><th>TOTAL</th><th>ÚLTIMA ACTIVIDAD</th></tr></thead><tbody>
             {clientRows.length === 0 ? <tr><td colSpan={5} className="table-message">No hay clientes para este filtro.</td></tr> : clientRows.map((row) => <tr key={row.key}>
-              <td><b>{row.name}</b><small>{row.phone}</small></td>
+              <td><b className="auri-texto-negro-limpio">{row.name}</b><small className="auri-telefono-negro">{row.phone}</small></td>
               <td>
                 <div className="admin-client-groups">
-                  {row.raffleGroups.map((g) => (
+                  {row.raffleGroups.filter((g)=>g.items.length>0).map((g) => (
                     <div className="admin-client-group" key={g.raffleId}>
-                      <span className="admin-client-group-title">{g.raffleName}</span>
+                      <span className="admin-client-group-title auri-etiqueta-evento-3d">{g.raffleName}</span>
                       <div className="admin-client-group-items">
-                        {g.items.map((item) => (
-                          <span key={item.orderId} className={`admin-client-order-chip status-${item.estado}`} title={`Orden ${item.orderId.slice(0,8)} · ${item.estado}`}>
-                            <span className="admin-client-order-nums">{item.numbers.join(", ")}</span>
-                            <small>{item.estado === "pagado" ? "pagada" : item.estado === "pendiente" ? "pendiente" : "expirada"}</small>
+                        {g.items.filter((item) => (item.numbers?.length ?? 0) > 0 || item.orderId).map((item) => (
+                          <span key={item.orderId} className={`admin-client-order-chip auri-orden-item-3d status-${item.estado}`} title={`Orden ${item.orderId.slice(0,8)} - ${item.estado}`}>
+                            <span className="admin-client-order-nums auri-numero-boleta-visible">{item.numbers.length ? item.numbers.join(", ") : "Sin números"}</span>
+                            <small className="auri-texto-negro-limpio">{item.estado === "pagado" ? "PAGADA" : item.estado === "pendiente" ? "RESERVADA" : "EXPIRADA"}</small>
                           </span>
                         ))}
                       </div>
@@ -760,17 +762,17 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
                 return <article key={r.id} className={`event-card ${open ? "is-open" : ""} ${isActive ? "state-active" : "state-finalizado"}`}>
                   <div className="event-card-head" role="button" tabIndex={0} onClick={() => {
                     if (open) { setExpandedEventId(null); setEditing(null); return; }
-                    setExpandedEventId(r.id); setEditing(r); setDraft({ ...r }); setPendingImageDeletes([]); setNotice(null);
-                  }} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r }); setPendingImageDeletes([]); setNotice(null); } }}>
+                    setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null);
+                  }} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); } }}>
                     <div className="event-card-main">
                       <div className="event-card-badges">
                         <span className={`event-pill ${isActive ? "is-active" : "is-finished"}`}><span className="event-pill-dot" />{isActive ? "Activo" : "Finalizado"}</span>
                         <span className={`event-pill ${r.tipo_premio === "fisico" ? "is-physical" : "is-money"}`}>{r.tipo_premio === "fisico" ? "Premio físico" : "Dinero"}</span>
                       </div>
                       <h3 className="event-card-title">{r.titulo}</h3>
-                      <p className="event-card-meta"><span>{r.loteria_hora || "Lotería por confirmar"}</span><span className="event-meta-sep">·</span><span>{formatCop(Number(r.precio_numero))} por número</span></p>
+                      <p className="event-card-meta"><span>{formatScheduleLabel(r)}</span><span className="event-meta-sep">·</span><span>{formatCop(Number(r.precio_numero))} por número</span></p>
                     </div>
-                    <button type="button" className="event-card-toggle" aria-label={open ? "Plegar" : "Editar"} onClick={(e)=>{ e.stopPropagation(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r }); setPendingImageDeletes([]); setNotice(null); }}>
+                    <button type="button" className="event-card-toggle" aria-label={open ? "Plegar" : "Editar"} onClick={(e)=>{ e.stopPropagation(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); }}>
                       <span>{open ? "Plegar" : "Editar"}</span>
                       <ChevronDown size={16} className={`event-chevron ${open ? "open" : ""}`} />
                     </button>

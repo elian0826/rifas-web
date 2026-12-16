@@ -51,7 +51,7 @@ export default function BuyerDetailsForm({
           onChange={(event) => onNameChange(event.target.value.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ\s]/g, ""))}
           placeholder="Como aparece en tu documento"
         />
-        {!nameValid && <span className="field-error">Escribe tu nombre completo: mínimo 3 letras, solo letras y espacios.</span>}
+        {!nameValid && <span id="buyer-name-help" className="field-error">{name.length > 0 && !nameValid ? "Escribe tu nombre completo: mínimo 3 letras, solo letras y espacios." : "Solo letras y espacios."}</span>}
       </div>
       <div className="buyer-form-field">
         <label htmlFor="buyer-phone">Celular / WhatsApp</label>
@@ -65,7 +65,7 @@ export default function BuyerDetailsForm({
           onChange={(event) => onPhoneChange(event.target.value.replace(/\D/g, ""))}
           placeholder="300 123 4567"
         />
-        {!phoneValid && <span className="field-error">El celular debe tener exactamente 10 dígitos.</span>}
+        {!phoneValid && <span id="buyer-phone-help" className="field-error">{phone.length > 0 && !phoneValid ? "El celular debe tener exactamente 10 dígitos." : "Ejemplo: 3001234567"}</span>}
       </div>
       <div className="payment-hint"><span className="nequi-mark">N</span><span>Nequi <b>{raffle.nequi_numero}</b> · {raffle.nequi_titular}</span></div>
       <p className="buyer-consent"><ShieldCheck size={13} /> Confirmo que soy una persona adulta y participar de forma responsable, respetando las reglas de convivencia de {BRAND_NAME}.</p>

@@ -30,12 +30,12 @@ export default function TicketPicker({
 }) {
   return <section className="ticket-section" id="boletas">
     <div className="section-heading">
-      <div><span className="section-kicker">ESCOGE CON INTENCIÓN</span><h2>Tu número está aquí<span>.</span></h2></div>
+      <div className="auri-contenedor-esquina-3d"><span className="section-kicker auri-badge-esquina-3d">ESCOGE CON INTENCIÓN</span><h2>Tu número está aquí<span>.</span></h2></div>
       <div className="availability"><span className="availability-count">{String(availableCount).padStart(2, "0")}</span><span>de 100<br />disponibles</span></div>
     </div>
     <div className="ticket-toolbar">
-      <div className="ticket-legend"><span><i className="legend-free" /> Disponible</span><span><i className="legend-held" /> Reservado</span><span><i className="legend-paid" /> Vendido</span></div>
-      <div className="ticket-tools"><span className="limit-note"><ShieldCheck size={14} /> Máximo {maxPerPerson} por persona</span><button type="button" className="ticket-tool-button" onClick={onLuckyPick} disabled={loading}><Dices size={14} /> Número de la suerte</button>{selected.length > 0 && <button type="button" className="ticket-tool-button clear" onClick={onClear}><Eraser size={13} /> Limpiar</button>}</div>
+      <div className="ticket-legend"><span data-tip="Número libre para seleccionar"><i className="legend-free" /> Disponible</span><span data-tip="Número reservado temporalmente por otra persona"><i className="legend-held" /> Reservado</span><span data-tip="Número ya pagado/confirmado"><i className="legend-paid" /> Vendido</span></div>
+      <div className="ticket-tools"><span className="limit-note"><ShieldCheck size={14} /> Máximo {maxPerPerson} por persona</span><button type="button" className="ticket-tool-button" onClick={onLuckyPick} disabled={loading} data-tip="Elige números disponibles al azar" title="Elegir números al azar"><Dices size={14} /> Número de la suerte</button>{selected.length > 0 && <button type="button" className="ticket-tool-button clear" onClick={onClear} data-tip="Quitar todos los números seleccionados" title="Limpiar selección"><Eraser size={13} /> Limpiar</button>}</div>
     </div>
     <div className="ticket-progress" role="progressbar" aria-label="Boletas disponibles" aria-valuemin={0} aria-valuemax={totalCount} aria-valuenow={availableCount}>
       <span style={{ width: `${totalCount ? (availableCount / totalCount) * 100 : 0}%` }} />
@@ -47,8 +47,9 @@ export default function TicketPicker({
         const isSelected = selected.includes(number);
         const statusLabel = status === "libre" ? "disponible" : status === "reservado" ? "reservado" : "vendido";
                 const isPaid = status === "pagado";
+        const isReserved = status === "reservado";
         return <button key={number} type="button" className={`ticket-number ${status} ${isSelected ? "selected" : ""} ${changedNumbers.includes(number) ? "realtime-updated" : ""}`} disabled={status !== "libre" || loading} onClick={() => onToggle(number)} aria-label={`Número ${formatTicketNumber(number)}, ${isSelected ? "seleccionado" : statusLabel}`} aria-pressed={isSelected}>
-          {isSelected ? <Check size={15} /> : <span className="ticket-number-inner"><span className="ticket-number-value">{formatTicketNumber(number)}</span>{isPaid && <span className="ticket-paid-mark" aria-hidden="true">✓</span>}</span>}
+          {isSelected ? <Check size={15} /> : isPaid ? <span className="ticket-paid-logo auri-3d-logo auri-3d-sold-mask" aria-hidden="true">AA</span> : <span className="ticket-number-inner"><span className="ticket-number-value">{formatTicketNumber(number)}</span>{isReserved && <span className="ticket-paid-mark" aria-hidden="true">•</span>}</span>}
         </button>;
       })}
     </div>

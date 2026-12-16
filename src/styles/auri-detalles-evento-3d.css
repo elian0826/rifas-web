@@ -1,0 +1,47 @@
+﻿/* Cajitas de loteria, precio y bolsa total con relieve 3D */
+.auri-chip-info-3d {
+  background: var(--auri-hueso, #D7D9CE);
+  color: var(--auri-negro, #040404);
+  border: 2px solid var(--auri-petroleo, #0C7489);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--auri-oscuro, #13505B), 0 6px 12px rgba(4, 4, 4, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.auri-chip-info-3d:hover {
+  transform: translateY(-2px);
+  border-color: var(--auri-turquesa, #119DA4);
+  box-shadow: 0 5px 0 var(--auri-oscuro, #13505B), 0 10px 16px rgba(4, 4, 4, 0.2);
+}
+.auri-chip-info-3d, .auri-chip-info-3d * { color: #040404 !important; text-shadow: none !important; }
+
+/* Boton principal "Elegir mi numero" en 3D sin rosa */
+.auri-btn-elegir-3d {
+  background: linear-gradient(180deg, var(--auri-turquesa, #119DA4) 0%, var(--auri-petroleo, #0C7489) 100%);
+  color: var(--auri-hueso, #D7D9CE) !important;
+  border: 2px solid var(--auri-negro, #040404);
+  border-radius: 12px;
+  box-shadow: 0 5px 0 var(--auri-negro, #040404), 0 10px 18px rgba(4, 4, 4, 0.28);
+  text-shadow: none !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+.auri-btn-elegir-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 7px 0 var(--auri-negro, #040404), 0 14px 22px rgba(4, 4, 4, 0.35);
+}
+.auri-btn-elegir-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--auri-negro, #040404); }
+.auri-btn-elegir-3d * { color: #D7D9CE !important; text-shadow: none !important; }
+
+/* Barra / boton de WhatsApp con volumen 3D y animacion suave */
+.auri-whatsapp-3d {
+  background: linear-gradient(90deg, var(--auri-oscuro, #13505B) 0%, var(--auri-petroleo, #0C7489) 55%, var(--auri-turquesa, #119DA4) 100%);
+  color: var(--auri-hueso, #D7D9CE) !important;
+  border: 2px solid var(--auri-negro, #040404);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--auri-negro, #040404), 0 8px 16px rgba(4, 4, 4, 0.25);
+  text-shadow: none !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.auri-whatsapp-3d:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 6px 0 var(--auri-negro, #040404), 0 12px 20px rgba(4, 4, 4, 0.32); }
+.auri-whatsapp-3d:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--auri-negro, #040404); }
+.auri-whatsapp-3d * { color: #D7D9CE !important; text-shadow: none !important; }

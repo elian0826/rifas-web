@@ -18,6 +18,8 @@ export type Raffle = {
   tipo_premio: PrizeType;
   premio_descripcion: string;
   loteria_hora: string;
+  hora_inicio?: string | null;
+  hora_fin?: string | null;
   precio_numero: number;
   max_por_persona: number;
   premio_total: number;

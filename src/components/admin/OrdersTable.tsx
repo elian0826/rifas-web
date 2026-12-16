@@ -68,8 +68,8 @@ export default function OrdersTable({ orders, raffle, raffles = [], loading, bus
         const statusLabel = paid ? "Pagada" : pending && expired ? "Vencida (pendiente)" : pending ? "Pendiente" : "Liberada/Expirada";
         const statusClass = paid ? "paid" : pending && expired ? "expired" : pending ? "pending" : "released";
         return <tr key={order.id}>
-          <td><b>{order.comprador_nombre}</b><small>{order.comprador_telefono}</small>{!raffle && orderRaffle && <small className="order-event-tag">{orderRaffle.titulo}</small>}</td>
-          <td><div className="order-numbers">{order.numeros.map((n) => <span key={n} className="order-number-chip">{String(n).padStart(2,"0")}</span>)}</div></td>
+          <td><b className="auri-texto-negro-limpio">{order.comprador_nombre}</b><small className="auri-telefono-negro">{order.comprador_telefono}</small>{!raffle && orderRaffle && <small className="order-event-tag auri-etiqueta-evento-3d">{orderRaffle.titulo}</small>}</td>
+          <td><div className="order-numbers auri-contenedor-numeros-limpio">{order.numeros.map((n) => <span key={n} className="order-number-chip">{String(n).padStart(2,"0")}</span>)}</div></td>
           <td className="amount-cell">{formatCop(order.total_pagar)}</td>
           <td><span className={`order-status ${statusClass}`}><i />{statusLabel}</span></td>
           <td className="date-cell">{new Date(order.created_at).toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })}</td>

@@ -1,7 +1,7 @@
 ﻿import { Check, Copy, Home, MessageCircle, Smartphone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Raffle } from "@/domain/entities/raffle";
-import { formatCop } from "@/lib/formatters";
+import { formatCop, formatScheduleLabel } from "@/lib/formatters";
 import { formatTicketNumber } from "@/domain/rules/raffle-rules";
 
 type ReservationConfirmationProps = {
@@ -183,7 +183,7 @@ export default function ReservationConfirmation({
           </div>
           <div className="rsm-field">
             <span className="rsm-label">Lotería en juego</span>
-            <strong className="rsm-value">{raffle.loteria_hora || "Por confirmar"}</strong>
+            <strong className="rsm-value">{formatScheduleLabel(raffle)}</strong>
           </div>
           <div className="rsm-field">
             <span className="rsm-label">Comprador</span>

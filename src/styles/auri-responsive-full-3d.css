@@ -1,0 +1,65 @@
+﻿/* Responsive full width (no 100vw hack) */
+html, body { overflow-x: hidden; }
+.public-shell, .auri-page-wrapper { width: 100%; max-width: 100%; overflow-x: clip; }
+
+/* Header */
+.auri-topbar-responsive-3d {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  border-bottom: 2px solid #040404 !important;
+  box-shadow: 0 4px 0 #13505B, 0 8px 16px rgba(4, 4, 4, 0.18) !important;
+}
+.auri-topbar-responsive-3d, .auri-topbar-responsive-3d a, .auri-topbar-responsive-3d span, .auri-topbar-responsive-3d button { text-shadow: none !important; }
+
+/* Footer */
+.auri-footer-responsive-3d {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  position: relative !important;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #D7D9CE 0%, #D7D9CE 100%) !important;
+  color: #040404 !important;
+  border-top: 3px solid #0C7489 !important;
+  border-bottom: 3px solid #13505B !important;
+  box-shadow: 0 -4px 0 #13505B, 0 -8px 18px rgba(4, 4, 4, 0.14) !important;
+  padding: 0 !important;
+}
+.auri-footer-responsive-3d .site-footer-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.auri-footer-responsive-3d,
+.auri-footer-responsive-3d a,
+.auri-footer-responsive-3d p,
+.auri-footer-responsive-3d span,
+.auri-footer-responsive-3d strong,
+.auri-footer-responsive-3d b,
+.auri-footer-responsive-3d button { color: #040404 !important; text-shadow: none !important; }
+
+/* Evita que boton flotante inferior izquierda tape texto del footer */
+@media (max-width: 900px) {
+  .auri-footer-responsive-3d .site-footer-inner {
+    padding-left: 84px;
+    padding-right: 16px;
+    padding-bottom: 24px;
+  }
+}
+@media (max-width: 640px) {
+  .auri-footer-responsive-3d .site-footer-inner {
+    padding-left: 84px;
+    padding-right: 14px;
+    gap: 12px;
+  }
+}

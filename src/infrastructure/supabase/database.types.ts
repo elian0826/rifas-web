@@ -8,17 +8,21 @@ type Table<Row, Insert, Update> = {
   Relationships: [];
 };
 
-type RaffleRow = Omit<Raffle, "tipo_premio" | "premio_descripcion" | "reglas_texto"> & {
+type RaffleRow = Omit<Raffle, "tipo_premio" | "premio_descripcion" | "reglas_texto" | "hora_inicio" | "hora_fin"> & {
   tipo_premio?: Raffle["tipo_premio"] | null;
   premio_descripcion?: string | null;
   reglas_texto?: string | null;
+  hora_inicio?: string | null;
+  hora_fin?: string | null;
 };
-type RaffleInsert = Omit<Raffle, "id" | "created_at" | "tipo_premio" | "premio_descripcion" | "reglas_texto"> & {
+type RaffleInsert = Omit<Raffle, "id" | "created_at" | "tipo_premio" | "premio_descripcion" | "reglas_texto" | "hora_inicio" | "hora_fin"> & {
   id?: string;
   created_at?: string;
   tipo_premio?: Raffle["tipo_premio"] | null;
   premio_descripcion?: string | null;
   reglas_texto?: string | null;
+  hora_inicio?: string | null;
+  hora_fin?: string | null;
 };
 type RaffleUpdate = Partial<Omit<Raffle, "id" | "created_at">>;
 

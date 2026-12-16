@@ -1,0 +1,73 @@
+﻿:root {
+  --auri-turquesa: #119DA4;
+  --auri-petroleo: #0C7489;
+  --auri-oscuro: #13505B;
+  --auri-negro: #040404;
+  --auri-hueso: #D7D9CE;
+
+  --auri-elevacion-3d: 0 6px 0 var(--auri-oscuro), 0 14px 24px rgba(4, 4, 4, 0.25);
+  --auri-boton-3d: 0 4px 0 var(--auri-negro), 0 9px 16px rgba(4, 4, 4, 0.26);
+  --auri-glow-3d: 0 0 18px rgba(17, 157, 164, 0.35);
+}
+
+@keyframes auriFlotarElemento {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-4px) scale(1.02); }
+}
+@keyframes auriPulsoSelloAA {
+  0%, 100% { transform: translateY(0) scale(1); box-shadow: 0 3px 0 var(--auri-negro); }
+  50% { transform: translateY(-2px) scale(1.03); box-shadow: 0 5px 0 var(--auri-negro), var(--auri-glow-3d); }
+}
+@keyframes auriEntrarSuave {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Letras limpias y legibles: sin text-shadow 3D recargado */
+.auri-texto-limpio { text-shadow: none !important; }
+
+.auri-superficie-3d {
+  background: var(--auri-hueso);
+  color: var(--auri-negro);
+  border: 2px solid var(--auri-petroleo);
+  border-radius: 18px;
+  box-shadow: var(--auri-elevacion-3d);
+  animation: auriEntrarSuave 0.32s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.auri-superficie-3d:hover { transform: translateY(-3px); border-color: var(--auri-turquesa); }
+
+.auri-panel-oscuro-3d {
+  background: linear-gradient(180deg, var(--auri-oscuro) 0%, #13505B 100%);
+  color: var(--auri-hueso);
+  border: 2px solid var(--auri-turquesa);
+  border-radius: 18px;
+  box-shadow: var(--auri-elevacion-3d);
+  animation: auriEntrarSuave 0.32s ease-out both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.auri-panel-oscuro-3d:hover { transform: translateY(-2px); box-shadow: 0 8px 0 var(--auri-negro), 0 16px 28px rgba(4, 4, 4, 0.35), var(--auri-glow-3d); }
+
+.auri-btn-3d {
+  background: linear-gradient(180deg, var(--auri-turquesa) 0%, var(--auri-petroleo) 100%);
+  color: var(--auri-hueso);
+  border: 2px solid var(--auri-negro);
+  border-radius: 12px;
+  box-shadow: var(--auri-boton-3d);
+  text-shadow: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+.auri-btn-3d:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 6px 0 var(--auri-negro), 0 12px 20px rgba(4, 4, 4, 0.32), var(--auri-glow-3d); }
+.auri-btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--auri-negro); }
+
+.auri-logo-animado { animation: auriFlotarElemento 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(4, 4, 4, 0.35)); }
+.auri-sello-pagado-3d {
+  background: linear-gradient(145deg, var(--auri-turquesa) 0%, var(--auri-petroleo) 55%, var(--auri-oscuro) 100%);
+  color: var(--auri-hueso);
+  border: 1px solid var(--auri-negro);
+  animation: auriPulsoSelloAA 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auri-superficie-3d, .auri-panel-oscuro-3d, .auri-btn-3d, .auri-logo-animado, .auri-sello-pagado-3d { animation: none !important; transition: none !important; }
+}

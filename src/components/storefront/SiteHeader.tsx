@@ -4,10 +4,10 @@ import { BRAND_FULL, BRAND_TAGLINE } from "@/lib/brand";
 
 export default function SiteHeader() {
   return <>
-    <header className="site-header">
+    <header className="site-header auri-header-full-3d auri-topbar-responsive-3d">
       <Link className="brand-lockup brand-lockup-main" href="/" aria-label={`${BRAND_FULL}, inicio`}>
-        <span className="brand-mark"><span>AA</span></span>
-        <span className="brand-wordmark">
+        <span className="brand-mark auri-3d-logo"><span>AA</span></span>
+        <span className="brand-wordmark auri-3d-title">
           <span className="brand-name-row">
             <span className="brand-name-main">Aura Argumedo <span className="brand-accent-emoji" aria-hidden="true">✨</span></span>
             <span className="brand-name-sep" aria-hidden="true">·</span>
@@ -19,8 +19,8 @@ export default function SiteHeader() {
 
       <nav className="header-right" aria-label="Navegación principal">
         <Link className="header-nav-link" href="/#sorteos">Eventos del día</Link>
-        <span className="live-indicator" aria-label="En vivo"><i /> En vivo</span>
-        <Link className="admin-link" href="/admin">Administrar <ArrowRight size={14} /></Link>
+        <span className="live-indicator auri-badge-tres-formas-3d" aria-label="En vivo"><i /> En vivo</span>
+        <Link className="admin-link auri-footer-badge-3d" href="/admin">Administrar <ArrowRight size={14} /></Link>
       </nav>
     </header>
 

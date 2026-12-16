@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { Raffle } from "@/domain/entities/raffle";
 import { useReservationCountdown } from "@/features/pagos/hooks/useReservationCountdown";
-import { formatCop } from "@/lib/formatters";
+import { formatCop, formatScheduleLabel } from "@/lib/formatters";
 import { BRAND_NAME } from "@/lib/brand";
 
 export default function NequiPaymentPanel({ raffle, numbers, total, expiresAt, whatsappUrl, buyerName, orderId, reported, onChooseAgain, onReported }: {
@@ -48,7 +48,7 @@ export default function NequiPaymentPanel({ raffle, numbers, total, expiresAt, w
       <div className="nequi-copy-row"><b>{raffle.nequi_numero}</b><button type="button" onClick={() => void copy(raffle.nequi_numero.replace(/\D/g, ""), "phone")} aria-label="Copiar número Nequi">{copied === "phone" ? <Check size={16} /> : <Clipboard size={16} />}<span>{copied === "phone" ? "¡Copiado!" : "Copiar"}</span></button></div>
       <div className="nequi-holder"><span>TITULAR</span><b>{raffle.nequi_titular}</b></div>
       <div className="nequi-amount-block"><span>VALOR EXACTO</span><div><b>{formatCop(total)}</b><button type="button" onClick={() => void copy(String(Math.round(total)), "amount")} aria-label="Copiar valor">{copied === "amount" ? <Check size={15} /> : <Clipboard size={15} />}</button></div></div>
-      <div className="nequi-holder"><span>LOTERÍA EN JUEGO</span><b>{raffle.loteria_hora || "Por confirmar"}</b></div>
+      <div className="nequi-holder"><span>LOTERÍA EN JUEGO</span><b>{formatScheduleLabel(raffle)}</b></div>
       <div className="nequi-holder"><span>COMPRADOR / REFERENCIA</span><b>{buyerName} · {orderId.slice(0, 8).toUpperCase()}</b></div>
     </div>
     {countdown.expired ? <button className="button-primary nequi-open-button" type="button" onClick={onChooseAgain}><XCircle size={16} /> Reserva vencida — Elegir otros números</button> : <>

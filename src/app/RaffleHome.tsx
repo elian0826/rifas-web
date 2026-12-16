@@ -203,7 +203,7 @@ export default function RaffleHome() {
     setPaymentReported(false);
   }
 
-  return <main className="public-shell">
+  return <main className="public-shell auri-3d-app auri-fondo-claro-3d">
     <SiteHeader />
     <div className="public-content">
       {feedback && <div className={`feedback-banner ${feedback.kind}`} role="status">{feedback.kind === "success" ? <Sparkles size={16} /> : <CircleHelp size={16} />}{feedback.message}<button aria-label="Cerrar aviso" onClick={() => setFeedback(null)}><X size={15} /></button></div>}
@@ -269,8 +269,8 @@ export default function RaffleHome() {
 
           <section className="rules-section" id="reglas" aria-labelledby="rules-title">
             <div className="rules-card">
-              <div className="rules-heading">
-                <span className="section-kicker">PARTICIPACIÓN RESPONSABLE</span>
+              <div className="rules-heading auri-contenedor-esquina-3d">
+                <span className="section-kicker auri-badge-esquina-3d">PARTICIPACIÓN RESPONSABLE</span>
                 <h2 id="rules-title">Reglas del grupo<span>.</span></h2>
                 <p className="rules-intro">{rules.intro || "Este es un grupo abierto donde participan personas adultas responsables de sus actos. Es un espacio para divertirnos jugando y sobre todo ganando. ¡Bienvenidos!"}</p>
               </div>
@@ -291,12 +291,11 @@ export default function RaffleHome() {
 
           <PrizeShowcase raffle={raffle} />
 
-          <section className="trust-strip">
+          <section className="trust-strip auri-confianza-3d">
             <div><ShieldCheck size={20} /><span><b>Reserva segura</b><small>Guardado real en Supabase</small></span></div>
             <div><MessageCircle size={20} /><span><b>WhatsApp directo</b><small>Atención de {BRAND_NAME}</small></span></div>
             <div><LockKeyhole size={20} /><span><b>Pago confiable</b><small>Nequi al titular configurado</small></span></div>
           </section>
-          <footer className="site-footer"><Link className="brand-lockup footer-brand" href="/"><span className="brand-mark"><span>AA</span></span><span className="brand-name">aura <b>{BRAND_FULL}</b></span></Link><span>Hecho con cariño para compartir buena suerte. <b>Colombia</b></span><Link href="/admin">Panel de administración</Link></footer>
 
           {showLimitModal && <div className="store-limit-overlay" role="dialog" aria-modal="true" aria-label="Límite de selección" onClick={() => setShowLimitModal(false)}>
             <div className="store-limit-modal" onClick={(event) => event.stopPropagation()}>
@@ -311,6 +310,13 @@ export default function RaffleHome() {
         </>
       )}
     </div>
+    <footer className="site-footer auri-footer-3d auri-footer-responsive-3d">
+      <div className="site-footer-inner">
+        <Link className="brand-lockup footer-brand" href="/"><span className="brand-mark auri-3d-logo"><span>AA</span></span><span className="brand-name">aura <b>{BRAND_FULL}</b></span></Link>
+        <span className="auri-texto-negro-limpio">Hecho con cariño para compartir buena suerte. <b>Colombia</b></span>
+        <Link className="auri-footer-badge-3d" href="/admin">Panel de administración</Link>
+      </div>
+    </footer>
   </main>;
 }
 

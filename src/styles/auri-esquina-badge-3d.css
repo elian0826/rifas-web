@@ -1,0 +1,40 @@
+﻿/* Contenedor padre para badge en esquina */
+.auri-contenedor-esquina-3d {
+  position: relative !important;
+  padding-top: 52px !important;
+}
+
+/* Etiqueta compacta en esquina */
+.auri-badge-esquina-3d {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  display: inline-flex !important;
+  align-items: center;
+  width: fit-content !important;
+  max-width: calc(100% - 8px);
+  padding: 6px 12px !important;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #119DA4 0%, #0C7489 100%) !important;
+  color: #040404 !important;
+  font-weight: 800 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.04em;
+  border: 1.5px solid #040404 !important;
+  box-shadow: 0 3px 0 #13505B, 0 6px 12px rgba(4, 4, 4, 0.2) !important;
+  text-shadow: none !important;
+  z-index: 5;
+  white-space: normal;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.auri-badge-esquina-3d:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 5px 0 #13505B, 0 10px 16px rgba(4, 4, 4, 0.26) !important;
+}
+.auri-badge-esquina-3d, .auri-badge-esquina-3d * { color:#040404 !important; text-shadow:none !important; }
+
+@media (max-width: 640px) {
+  .auri-contenedor-esquina-3d { padding-top: 48px !important; }
+  .auri-badge-esquina-3d { font-size: 0.7rem !important; }
+}

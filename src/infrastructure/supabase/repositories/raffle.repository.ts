@@ -14,6 +14,8 @@ function normalizeRaffle(row: Record<string, unknown>): Raffle {
     tipo_premio,
     premio_descripcion,
     loteria_hora: String(row.loteria_hora ?? ""),
+    hora_inicio: typeof row.hora_inicio === "string" ? row.hora_inicio : null,
+    hora_fin: typeof row.hora_fin === "string" ? row.hora_fin : null,
     precio_numero: Number(row.precio_numero ?? 0),
     max_por_persona: Number(row.max_por_persona ?? 20),
     premio_total: Number(row.premio_total ?? 0),
@@ -43,7 +45,7 @@ async function insertOrUpdateRaffle(
   let result = await run(payload);
   if (result.error) {
     const message = `${result.error.message} ${result.error.details ?? ""}`.toLowerCase();
-    const optionalMissing = ["tipo_premio", "premio_descripcion", "reglas_texto"].filter((key) => key in payload && message.includes(key));
+    const optionalMissing = ["tipo_premio", "premio_descripcion", "reglas_texto", "hora_inicio", "hora_fin"].filter((key) => key in payload && message.includes(key));
     if (optionalMissing.length > 0) {
       const fallback = { ...payload };
       for (const key of optionalMissing) delete fallback[key];
@@ -159,6 +161,8 @@ export async function persistRaffle(client: SupabaseDatabaseClient, draft: Raffl
     tipo_premio: draft.tipo_premio,
     premio_descripcion: draft.premio_descripcion.trim(),
     loteria_hora: draft.loteria_hora.trim(),
+    hora_inicio: draft.hora_inicio || null,
+    hora_fin: draft.hora_fin || null,
     precio_numero: Number(draft.precio_numero),
     max_por_persona: Number(draft.max_por_persona),
     premio_total: Number(draft.premio_total),

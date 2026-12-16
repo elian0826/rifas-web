@@ -1,0 +1,49 @@
+﻿/* Etiqueta "TRES FORMAS DE GANA" */
+.auri-badge-tres-formas-3d {
+  display: inline-flex !important;
+  align-items: center;
+  padding: 6px 14px !important;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #119DA4 0%, #0C7489 100%) !important;
+  color: #040404 !important;
+  font-weight: 800 !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  border: 1.5px solid #040404 !important;
+  box-shadow: 0 3px 0 #13505B, 0 6px 12px rgba(4, 4, 4, 0.18) !important;
+  text-shadow: none !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.auri-badge-tres-formas-3d:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #13505B, 0 10px 16px rgba(4, 4, 4, 0.24) !important; }
+.auri-badge-tres-formas-3d, .auri-badge-tres-formas-3d * { color:#040404 !important; text-shadow:none !important; }
+
+/* Header full width */
+.auri-header-full-3d {
+  width: 100%;
+  background: linear-gradient(90deg, #13505B 0%, #0C7489 55%, #119DA4 100%) !important;
+  border-bottom: 2px solid #040404 !important;
+  box-shadow: 0 4px 0 #040404, 0 10px 20px rgba(4, 4, 4, 0.22) !important;
+}
+.auri-header-full-3d, .auri-header-full-3d a, .auri-header-full-3d span, .auri-header-full-3d button, .auri-header-full-3d p { text-shadow:none !important; }
+.auri-header-full-3d .admin-link.auri-footer-badge-3d,
+.auri-header-full-3d .live-indicator.auri-badge-tres-formas-3d { text-decoration:none; }
+.auri-header-full-3d .header-nav-link:hover,
+.auri-header-full-3d .admin-link:hover { transform: translateY(-1px); }
+
+/* Footer full width */
+.auri-footer-full-3d {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw !important;
+  margin-right: -50vw !important;
+  background: linear-gradient(180deg, #D7D9CE 0%, #D7D9CE 100%) !important;
+  color: #040404 !important;
+  border-top: 2px solid #0C7489 !important;
+  box-shadow: 0 -4px 0 #13505B, 0 -8px 18px rgba(4, 4, 4, 0.16) !important;
+  border-radius: 0 !important;
+}
+.auri-footer-full-3d, .auri-footer-full-3d a, .auri-footer-full-3d p, .auri-footer-full-3d span, .auri-footer-full-3d strong, .auri-footer-full-3d b { color:#040404 !important; text-shadow:none !important; }
+body { overflow-x: hidden; }

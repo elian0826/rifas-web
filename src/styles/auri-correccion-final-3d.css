@@ -1,0 +1,72 @@
+﻿/* 1. DATOS DEL EVENTO Y PAGO: letras negras limpias y tarjeta 3D */
+.auri-datos-pago-3d {
+  background: var(--auri-hueso, #D7D9CE) !important;
+  color: var(--auri-negro, #040404) !important;
+  border: 2px solid var(--auri-petroleo, #0C7489) !important;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--auri-oscuro, #13505B), 0 10px 20px rgba(4, 4, 4, 0.18) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.auri-datos-pago-3d,
+.auri-datos-pago-3d p,
+.auri-datos-pago-3d span,
+.auri-datos-pago-3d strong,
+.auri-datos-pago-3d b,
+.auri-datos-pago-3d label,
+.auri-datos-pago-3d div,
+.auri-datos-pago-3d small {
+  color: #040404 !important;
+  text-shadow: none !important;
+}
+.auri-datos-pago-3d .nequi-mark {
+  background: #119DA4 !important;
+  color: #040404 !important;
+  border: 1px solid #040404 !important;
+  box-shadow: 0 2px 0 #13505B !important;
+}
+
+/* 2. PILDORA DE EVENTO EN TABLA / COMPRADORES: texto negro limpio y legible */
+.auri-etiqueta-evento-3d {
+  background: linear-gradient(90deg, #119DA4 0%, #0C7489 100%) !important;
+  color: #040404 !important;
+  font-weight: 800 !important;
+  border: 1.5px solid #13505B !important;
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-shadow: 0 3px 0 #040404 !important;
+  text-shadow: none !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.auri-etiqueta-evento-3d:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #040404 !important; }
+
+/* 3. NUMEROS Y ESTADOS EN COMPRADORES: visibles, separados y sin franjas vacias */
+.auri-orden-item-3d {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: #D7D9CE !important;
+  color: #040404 !important;
+  border: 1.5px solid #0C7489 !important;
+  border-radius: 10px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 0 #13505B !important;
+  text-shadow: none !important;
+  min-height: 34px;
+}
+.auri-orden-item-3d:empty { display: none !important; }
+.auri-numero-boleta-visible { color: #040404 !important; font-weight: 800 !important; text-shadow: none !important; opacity: 1 !important; }
+.auri-telefono-negro { color: #040404 !important; font-weight: 600 !important; text-shadow: none !important; opacity: 1 !important; }
+.auri-texto-negro-limpio { color: #040404 !important; text-shadow: none !important; }
+
+/* Evitar franjas vacias */
+.admin-client-group-items:empty, .admin-client-group:empty { display: none !important; }
+.admin-client-group-items { background: transparent !important; border: 0 !important; box-shadow: none !important; min-height: 0 !important; padding: 0 !important; }
+.admin-client-group { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 0 8px 0 !important; }
+.admin-client-order-nums { color: #040404 !important; opacity: 1 !important; text-shadow: none !important; font-weight: 800 !important; }
+.admin-client-order-chip small { color: #040404 !important; opacity: 1 !important; text-shadow: none !important; font-weight: 800 !important; }
+
+/* Orders table event pill / phone legibility */
+.orders-table td .order-event-tag.auri-etiqueta-evento-3d,
+td .order-event-tag.auri-etiqueta-evento-3d { color: #040404 !important; background: linear-gradient(90deg, #119DA4 0%, #0C7489 100%) !important; }
+.orders-table td small.auri-telefono-negro { color: #040404 !important; opacity: 1 !important; }

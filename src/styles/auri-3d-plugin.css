@@ -1,0 +1,108 @@
+﻿/* AURI 3D Plugin (solo paleta oficial) */
+:root {
+  --auri-black: #040404;
+  --auri-teal-dark: #13505B;
+  --auri-teal: #0C7489;
+  --auri-turquoise: #119DA4;
+  --auri-bone: #D7D9CE;
+}
+
+/* App background */
+.auri-3d-app {
+  background: radial-gradient(1200px 700px at 10% -10%, var(--auri-turquoise) 0%, var(--auri-teal) 35%, var(--auri-teal-dark) 100%);
+  color: var(--auri-bone);
+}
+
+/* Cards / panels */
+.auri-3d-card {
+  background: linear-gradient(180deg, var(--auri-teal-dark) 0%, var(--auri-teal) 100%);
+  color: var(--auri-bone);
+  border: 1px solid rgba(215,217,206,.45);
+  border-radius: 16px;
+  box-shadow: 0 10px 0 rgba(4,4,4,.20), 0 20px 36px rgba(4,4,4,.25), inset 0 1px 0 rgba(215,217,206,.22);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.auri-3d-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 0 rgba(4,4,4,.18), 0 26px 42px rgba(4,4,4,.28), inset 0 1px 0 rgba(215,217,206,.28);
+}
+
+/* Buttons */
+.auri-3d-btn {
+  background: linear-gradient(180deg, var(--auri-turquoise) 0%, var(--auri-teal) 100%);
+  color: var(--auri-black);
+  border: 1px solid var(--auri-bone);
+  border-radius: 14px;
+  font-weight: 800;
+  box-shadow: 0 7px 0 rgba(4,4,4,.28), 0 16px 26px rgba(4,4,4,.24), inset 0 1px 0 rgba(215,217,206,.35);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  cursor: pointer;
+}
+.auri-3d-btn:hover { transform: translateY(-2px); filter: brightness(1.02); }
+.auri-3d-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 rgba(4,4,4,.28), 0 8px 14px rgba(4,4,4,.2), inset 0 1px 0 rgba(215,217,206,.25);
+}
+.auri-3d-btn:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+
+/* Titles / badges */
+.auri-3d-title {
+  color: var(--auri-bone);
+  text-shadow: 0 3px 0 rgba(4,4,4,.28), 0 10px 20px rgba(4,4,4,.18);
+  letter-spacing: -.01em;
+}
+.auri-3d-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--auri-turquoise);
+  color: var(--auri-black);
+  border: 1px solid var(--auri-bone);
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(4,4,4,.18);
+}
+
+/* Logo / sold mask */
+.auri-3d-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--auri-turquoise) 0%, var(--auri-teal) 100%);
+  color: var(--auri-black);
+  border: 2px solid var(--auri-bone);
+  border-radius: 999px;
+  box-shadow: 0 6px 0 rgba(4,4,4,.24), 0 14px 24px rgba(4,4,4,.25), inset 0 1px 0 rgba(215,217,206,.35);
+  animation: auriFloat 3.2s ease-in-out infinite;
+  transform-origin: center;
+}
+.auri-3d-sold-mask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, var(--auri-teal-dark) 0%, var(--auri-black) 100%);
+  color: var(--auri-bone);
+  border: 2px solid var(--auri-turquoise);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 rgba(4,4,4,.25), 0 12px 20px rgba(4,4,4,.25);
+  position: relative;
+}
+
+@keyframes auriFloat {
+  0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-2px) rotate(6deg) scale(1.04); }
+}
+@keyframes auriReveal {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auri-3d-reveal { animation: auriReveal .35s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .auri-3d-card, .auri-3d-btn, .auri-3d-logo, .auri-3d-sold-mask, .auri-3d-reveal {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -42,3 +42,12 @@ next-env.d.ts
 
 # keep env template
 !.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# IDE
+.idea/
