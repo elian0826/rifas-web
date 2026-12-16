@@ -2935,3 +2935,196 @@ img, svg, video { max-width: 100%; }
 .campaign-heading-stack { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
 .rsm-actions { background: transparent !important; }
 .reservation-modal-panel.reservation-success-modal { background-clip: padding-box; }
+
+/* Modal: Nequi button normal size */
+.rsm-actions .rsm-btn-primary,
+.rsm-actions .reservation-pay-cta.rsm-btn-primary {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-height: 46px !important;
+  height: auto !important;
+  padding: 10px 18px !important;
+  border-width: 1px !important;
+  font-size: 14px !important;
+}
+@media (max-width: 640px) {
+  .rsm-actions .rsm-btn-primary,
+  .rsm-actions .reservation-pay-cta.rsm-btn-primary { width: 100% !important; }
+}
+
+/* Hero image: no gray gap */
+.hero-art { background: #D7D9CE !important; padding: 10px !important; }
+.art-image-frame { background: #D7D9CE !important; aspect-ratio: 4 / 5; min-height: 0 !important; height: auto !important; }
+.art-image-frame .art-image-media { object-fit: cover !important; object-position: center top !important; }
+@media (max-width: 760px) {
+  .art-image-frame { aspect-ratio: 4 / 5 !important; max-height: none !important; min-height: 0 !important; }
+}
+
+/* Raffle card hora fin badge */
+.raffle-pick-media { position: relative !important; overflow: hidden; }
+.raffle-pick-time-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #D7D9CE;
+  color: #040404 !important;
+  border: 1px solid #0C7489;
+  box-shadow: 0 3px 0 #13505B;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none !important;
+  white-space: nowrap;
+}
+
+/* Raffle card top tab (hora final) */
+.raffle-pick-card { position: relative !important; overflow: visible !important; margin-top: 14px; }
+.raffle-pick-end-tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 14px;
+  min-height: 28px;
+  border-radius: 999px;
+  background: #119DA4;
+  color: #040404 !important;
+  border: 1px solid #040404;
+  box-shadow: 0 4px 0 #13505B;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none !important;
+  pointer-events: none;
+}
+.raffle-pick-end-tab.is-muted {
+  background: #D7D9CE;
+  color: #13505B !important;
+  border-color: #0C7489;
+  box-shadow: 0 3px 0 #13505B;
+  font-weight: 700;
+}
+/* remove old in-media badge if any remains */
+.raffle-pick-time-badge { display: none !important; }
+
+/* Hero promo image: balanced proportions */
+.hero-art {
+  width: min(100%, 380px) !important;
+  max-width: 380px !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4 !important;
+  margin-inline: auto !important;
+  justify-self: center !important;
+  padding: 10px !important;
+  transform: none !important;
+}
+.art-image-frame {
+  height: calc(100% - 20px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+}
+.art-image-frame .art-image-media,
+.art-image-frame img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block;
+}
+@media (max-width: 760px) {
+  .hero-art {
+    width: min(100%, 340px) !important;
+    max-width: 340px !important;
+    aspect-ratio: 3 / 4 !important;
+  }
+}
+
+/* allow top tab to show */
+.raffle-picker { overflow: visible !important; }
+.raffle-picker-grid { overflow: visible !important; padding-top: 10px; }
+@media (max-width: 640px) {
+  .raffle-pick-end-tab { font-size: 10px; padding: 5px 12px; }
+}
+
+/* Fix 1: tab should not cover card content */
+.raffle-pick-card { padding-top: 24px !important; margin-top: 16px !important; }
+.raffle-pick-end-tab { top: 0; transform: translate(-50%, -50%); }
+
+/* Fix 2: promo image container fits image cleanly (no gray gap below) */
+.hero-art {
+  width: min(100%, 380px) !important;
+  max-width: 380px !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  margin-inline: auto !important;
+  justify-self: center !important;
+  padding: 10px !important;
+  transform: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  align-self: start !important;
+  background: #D7D9CE !important;
+}
+.art-image-frame {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 4 / 5 !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+  background: #D7D9CE !important;
+}
+.art-image-frame .art-image-media,
+.art-image-frame img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+}
+.art-bottomline { margin-top: 0 !important; padding: 0 2px !important; }
+@media (max-width: 760px) {
+  .hero-art { width: min(100%, 340px) !important; max-width: 340px !important; }
+  .art-image-frame { aspect-ratio: 4 / 5 !important; }
+}
+
+/* Fix 3: Nequi button compact */
+.rsm-actions .rsm-btn-primary,
+.rsm-actions .reservation-pay-cta.rsm-btn-primary,
+.rsm-btn-primary {
+  flex: 0 0 auto !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  max-height: 44px !important;
+  padding: 0 18px !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
+}
+@media (max-width: 640px) {
+  .rsm-actions { flex-direction: column !important; align-items: stretch !important; }
+  .rsm-actions .rsm-btn-secondary,
+  .rsm-actions .rsm-btn-primary,
+  .rsm-actions .reservation-pay-cta.rsm-btn-primary {
+    width: 100% !important;
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+}

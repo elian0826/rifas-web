@@ -2,7 +2,7 @@
 import Image from "next/image";
 import type { Raffle } from "@/domain/entities/raffle";
 import { buildWhatsappUrl } from "@/features/whatsapp/services/messages";
-import { formatCop, formatScheduleLabel, formatClosingLabel, getScheduleState } from "@/lib/formatters";
+import { formatCop, formatScheduleLabel, formatClosingLabel, formatTime12h, getScheduleState } from "@/lib/formatters";
 import { getPrizeLabel, getRafflePrizes } from "@/lib/brand";
 import type { RaffleAvailability } from "@/features/sorteos/hooks/usePublicRaffleInventory";
 
@@ -33,7 +33,9 @@ export default function CampaignHero({
             const active = item.id === raffle.id;
             const availability = availabilityByRaffle[item.id];
             const free = availability?.free ?? null;
+            const endTime = formatTime12h(item.hora_fin);
             return <button key={item.id} type="button" className={`raffle-pick-card auri-3d-card ${active ? "active" : ""}`} onClick={() => onSelectRaffle(item.id)} aria-pressed={active}>
+              <span className={`raffle-pick-end-tab ${endTime ? "" : "is-muted"}`} aria-label={endTime ? `Hora final ${endTime}` : "Hora final por definir"}>{endTime || "Hora por definir"}</span>
               <div className="raffle-pick-media">
                 {item.logo_url ? <Image src={item.logo_url} alt={item.titulo} fill unoptimized sizes="120px" /> : <div className="raffle-pick-media-fallback"><Gift size={20} /></div>}
               </div>
@@ -44,7 +46,6 @@ export default function CampaignHero({
                 </div>
                 <b className="raffle-pick-title">{item.titulo}</b>
                 <span className="raffle-pick-meta">{formatScheduleLabel(item)}</span>
-                <span className={`raffle-pick-schedule ${getScheduleState(item)}`}>{formatClosingLabel(item)}</span>
                 <div className="raffle-pick-foot">
                   <span className="raffle-pick-price">{formatCop(Number(item.precio_numero))} / número</span>
                   <span className="raffle-pick-free">{free === null ? "Cargando..." : `${free} libres`}</span>
