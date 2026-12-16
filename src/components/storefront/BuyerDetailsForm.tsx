@@ -1,4 +1,5 @@
 ﻿import { ArrowLeft, ArrowRight, LoaderCircle, ShieldCheck, Smartphone, UserRound } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { Raffle } from "@/domain/entities/raffle";
 import { formatTicketNumber } from "@/domain/rules/raffle-rules";
 import { formatCop } from "@/lib/formatters";
@@ -31,10 +32,12 @@ export default function BuyerDetailsForm({
   onBack: () => void;
   onSubmit: (buyer: { name: string; phone: string }) => void;
 }) {
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
   const nameValid = NAME_ALLOWED.test(name) && name.trim().length >= 3;
   const phoneDigits = phone.replace(/\D/g, "");
   const phoneValid = phoneDigits.length === 10;
-  return <section className="purchase-panel buyer-panel" aria-labelledby="buyer-title">
+  useEffect(() => { nameInputRef.current?.focus({ preventScroll: true }); }, []);
+  return <section className="purchase-panel buyer-panel" id="buyer-step" aria-labelledby="buyer-title">
     <button className="text-back-button" type="button" onClick={onBack}><ArrowLeft size={15} /> Cambiar números</button>
     <div className="purchase-panel-heading"><span className="purchase-panel-icon"><UserRound size={18} /></span><div><span>PASO 2 DE 3</span><h2 id="buyer-title">Tus datos</h2></div></div>
     <div className="buyer-number-summary"><span>{numbers.map(formatTicketNumber).join(" · ")}</span><b>{formatCop(total)}</b></div>

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import type { Raffle } from "@/domain/entities/raffle";
 import { buildWhatsappUrl } from "@/features/whatsapp/services/messages";
-import { formatCop, formatScheduleLabel, getScheduleState, scheduleStateLabel } from "@/lib/formatters";
+import { formatCop, formatScheduleLabel, formatClosingLabel, getScheduleState } from "@/lib/formatters";
 import { getPrizeLabel, getRafflePrizes } from "@/lib/brand";
 import type { RaffleAvailability } from "@/features/sorteos/hooks/usePublicRaffleInventory";
 
@@ -44,7 +44,7 @@ export default function CampaignHero({
                 </div>
                 <b className="raffle-pick-title">{item.titulo}</b>
                 <span className="raffle-pick-meta">{formatScheduleLabel(item)}</span>
-                <span className={`raffle-pick-schedule ${getScheduleState(item)}`}>{scheduleStateLabel(getScheduleState(item))}</span>
+                <span className={`raffle-pick-schedule ${getScheduleState(item)}`}>{formatClosingLabel(item)}</span>
                 <div className="raffle-pick-foot">
                   <span className="raffle-pick-price">{formatCop(Number(item.precio_numero))} / número</span>
                   <span className="raffle-pick-free">{free === null ? "Cargando..." : `${free} libres`}</span>
@@ -56,7 +56,10 @@ export default function CampaignHero({
       </div>}
 
       <div className="campaign-heading-row">
-        <h1>{raffle.titulo}</h1>
+        <div className="campaign-heading-stack">
+          <span className={`raffle-pick-schedule raffle-close-pill ${getScheduleState(raffle)}`}>{formatClosingLabel(raffle)}</span>
+          <h1>{raffle.titulo}</h1>
+        </div>
       </div>
       <p className="campaign-subtitle">Premio: <strong>{prizeLabel}</strong> · participa con responsabilidad y buena energía.</p>
       <div className="campaign-meta">

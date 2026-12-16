@@ -13,38 +13,70 @@ export function formatTime12h(value?: string | null): string {
   return `${h12}:${min} ${suffix}`;
 }
 
-export function formatScheduleLabel(input: { loteria_hora?: string | null; hora_inicio?: string | null; hora_fin?: string | null }): string {
+export function formatDateCO(value?: string | null): string {
+  const raw = (value ?? "").trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+  if (!m) return "";
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+export function formatScheduleLabel(input: { loteria_hora?: string | null; fecha_sorteo?: string | null; hora_inicio?: string | null; hora_fin?: string | null }): string {
   const name = (input.loteria_hora ?? "").trim();
+  const date = formatDateCO(input.fecha_sorteo);
   const start = formatTime12h(input.hora_inicio);
   const end = formatTime12h(input.hora_fin);
   const range = start && end ? `${start} a ${end}` : start || end;
-  if (name && range) return `${name} · ${range}`;
-  return name || range || "Horario por confirmar";
+  const when = [date, range].filter(Boolean).join(" · ");
+  if (name && when) return `${name} · ${when}`;
+  return name || when || "Horario por confirmar";
 }
 
 export type ScheduleState = "sin_horario" | "proximo" | "activo" | "finalizado";
 
-export function getScheduleState(input: { hora_inicio?: string | null; hora_fin?: string | null }, now = new Date()): ScheduleState {
-  const parse = (v?: string | null) => {
-    const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec((v ?? "").trim());
-    if (!m) return null;
-    const d = new Date(now);
-    d.setHours(Number(m[1]), Number(m[2]), 0, 0);
-    return d;
+function bogotaNowParts(base = new Date()) {
+  const fmt = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Bogota",
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const parts = Object.fromEntries(fmt.formatToParts(base).filter(p => p.type !== "literal").map(p => [p.type, p.value]));
+  return {
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    hm: `${parts.hour}:${parts.minute}`,
   };
-  const start = parse(input.hora_inicio);
-  const end = parse(input.hora_fin);
-  if (!start || !end) return "sin_horario";
-  if (now < start) return "proximo";
-  if (now > end) return "finalizado";
+}
+
+export function getScheduleState(input: { fecha_sorteo?: string | null; hora_inicio?: string | null; hora_fin?: string | null }, now = new Date()): ScheduleState {
+  const startHm = /^([01]\d|2[0-3]):([0-5]\d)$/.exec((input.hora_inicio ?? "").trim());
+  const endHm = /^([01]\d|2[0-3]):([0-5]\d)$/.exec((input.hora_fin ?? "").trim());
+  if (!startHm || !endHm) return "sin_horario";
+  const today = bogotaNowParts(now);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim()) ? (input.fecha_sorteo as string).trim() : today.date;
+  const nowKey = `${today.date}T${today.hm}`;
+  const startKey = `${date}T${startHm[0]}`;
+  const endKey = `${date}T${endHm[0]}`;
+  if (nowKey < startKey) return "proximo";
+  if (nowKey > endKey) return "finalizado";
   return "activo";
 }
 
 export function scheduleStateLabel(state: ScheduleState): string {
   switch (state) {
-    case "proximo": return "Proximo a iniciar";
+    case "proximo": return "Próximo a iniciar";
     case "activo": return "En horario";
     case "finalizado": return "Horario finalizado";
     default: return "Horario por confirmar";
   }
+}
+
+export function formatClosingLabel(input: { fecha_sorteo?: string | null; hora_fin?: string | null }, now = new Date()): string {
+  const end = formatTime12h(input.hora_fin);
+  if (!end) return "Cierre por confirmar";
+  const today = bogotaNowParts(now).date;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim()) ? (input.fecha_sorteo as string).trim() : "";
+  if (!date || date === today) return `Cierra hoy · ${end}`;
+  const d = formatDateCO(date);
+  return d ? `Hasta ${d} · ${end}` : `Cierra · ${end}`;
 }

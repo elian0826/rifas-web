@@ -45,7 +45,7 @@ async function insertOrUpdateRaffle(
   let result = await run(payload);
   if (result.error) {
     const message = `${result.error.message} ${result.error.details ?? ""}`.toLowerCase();
-    const optionalMissing = ["tipo_premio", "premio_descripcion", "reglas_texto", "hora_inicio", "hora_fin"].filter((key) => key in payload && message.includes(key));
+    const optionalMissing = ["tipo_premio", "premio_descripcion", "reglas_texto", "fecha_sorteo", "hora_inicio", "hora_fin"].filter((key) => key in payload && message.includes(key));
     if (optionalMissing.length > 0) {
       const fallback = { ...payload };
       for (const key of optionalMissing) delete fallback[key];
@@ -161,6 +161,7 @@ export async function persistRaffle(client: SupabaseDatabaseClient, draft: Raffl
     tipo_premio: draft.tipo_premio,
     premio_descripcion: draft.premio_descripcion.trim(),
     loteria_hora: draft.loteria_hora.trim(),
+    fecha_sorteo: draft.fecha_sorteo || null,
     hora_inicio: draft.hora_inicio || null,
     hora_fin: draft.hora_fin || null,
     precio_numero: Number(draft.precio_numero),

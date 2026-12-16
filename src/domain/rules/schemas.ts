@@ -19,12 +19,14 @@ export const reservationSchema = z.object({
 });
 
 const horaSchema = z.string().regex(/^([01]\d|2[0-3]):([0-5]\d)$/, "Usa una hora valida (HH:MM).");
+const fechaSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Usa una fecha valida (YYYY-MM-DD).");
 
 export const raffleDraftSchema = z.object({
   titulo: z.string().trim().min(3, "El titulo debe tener al menos 3 caracteres."),
   tipo_premio: z.enum(["dinero", "fisico"]),
   premio_descripcion: z.string().trim(),
   loteria_hora: z.string().trim().min(1, "Indica la loteria/juego y horario del momento."),
+  fecha_sorteo: z.union([fechaSchema, z.literal(""), z.null()]).optional().transform((v) => v || null),
   hora_inicio: z.union([horaSchema, z.literal(""), z.null()]).optional().transform((v) => v || null),
   hora_fin: z.union([horaSchema, z.literal(""), z.null()]).optional().transform((v) => v || null),
   precio_numero: z.coerce.number().int().positive("El valor por boleta debe ser mayor que cero."),
