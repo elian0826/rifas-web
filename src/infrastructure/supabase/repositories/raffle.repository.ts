@@ -1,4 +1,4 @@
-﻿import type { Order, Raffle, RaffleDraft, Ticket } from "@/domain/entities/raffle";
+import type { Order, Raffle, RaffleDraft, Ticket } from "@/domain/entities/raffle";
 import { DEFAULT_RULES_TEXT } from "@/domain/entities/raffle";
 import type { SupabaseDatabaseClient } from "@/infrastructure/supabase/database.types";
 import { formatTicketNumber, parseTicketNumber } from "@/domain/rules/raffle-rules";
@@ -9,7 +9,9 @@ function normalizeRaffle(row: Record<string, unknown>): Raffle {
   const premio_descripcion = typeof row.premio_descripcion === "string" ? row.premio_descripcion : "";
   const reglas_texto = typeof row.reglas_texto === "string" && row.reglas_texto.trim() ? row.reglas_texto : DEFAULT_RULES_TEXT;
   const rawFecha = row.fecha_sorteo;
-  const fecha_sorteo = typeof rawFecha === "string" && /^d{4}-d{2}-d{2}/.test(rawFecha) ? rawFecha.slice(0, 10) : null;
+  const fecha_sorteo = typeof rawFecha === "string" && /^\d{4}-\d{2}-\d{2}/.test(rawFecha)
+    ? rawFecha.slice(0, 10)
+    : null;
   return {
     id: String(row.id),
     titulo: String(row.titulo ?? ""),

@@ -452,7 +452,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
       setRaffles((current) => editing ? current.map((raffle) => raffle.id === saved.id ? saved : raffle) : [saved, ...current]);
       setSelectedRaffleId(saved.id);
       setEditing(saved);
-      setDraft({ ...saved, fecha_sorteo: saved.fecha_sorteo ?? "", hora_inicio: saved.hora_inicio ?? "", hora_fin: saved.hora_fin ?? "" });
+      setDraft({ ...saved, fecha_sorteo: saved.fecha_sorteo ? String(saved.fecha_sorteo).slice(0, 10) : "", hora_inicio: saved.hora_inicio ?? "", hora_fin: saved.hora_fin ?? "" });
       setExpandedEventId(saved.id);
       const deleteResults = await Promise.allSettled(pendingImageDeletes.map((url) => deleteRaffleImageFile(url)));
       const deleteFailed = deleteResults.some((result) => result.status === "rejected");
@@ -475,7 +475,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
       setRaffles((current) => current.map((raffle) => raffle.id === finalized.id ? finalized : raffle));
       setSelectedRaffleId(finalized.id);
       setEditing(finalized);
-      setDraft({ ...finalized, fecha_sorteo: finalized.fecha_sorteo ?? "", hora_inicio: finalized.hora_inicio ?? "", hora_fin: finalized.hora_fin ?? "" });
+      setDraft({ ...finalized, fecha_sorteo: finalized.fecha_sorteo ? String(finalized.fecha_sorteo).slice(0, 10) : "", hora_inicio: finalized.hora_inicio ?? "", hora_fin: finalized.hora_fin ?? "" });
       setExpandedEventId(finalized.id);
       setPendingFinalize(null);
       // keep current view (events editor) so admin sees updated state
@@ -763,8 +763,8 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
                 return <article key={r.id} className={`event-card ${open ? "is-open" : ""} ${isActive ? "state-active" : "state-finalizado"}`}>
                   <div className="event-card-head" role="button" tabIndex={0} onClick={() => {
                     if (open) { setExpandedEventId(null); setEditing(null); return; }
-                    setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ?? "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null);
-                  }} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ?? "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); } }}>
+                    setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ? String(r.fecha_sorteo).slice(0, 10) : "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null);
+                  }} onKeyDown={(e)=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ? String(r.fecha_sorteo).slice(0, 10) : "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); } }}>
                     <div className="event-card-main">
                       <div className="event-card-badges">
                         <span className={`event-pill ${isActive ? "is-active" : "is-finished"}`}><span className="event-pill-dot" />{isActive ? "Activo" : "Finalizado"}</span>
@@ -773,7 +773,7 @@ export default function AdminDashboard({ initialView = "orders" }: { initialView
                       <h3 className="event-card-title">{r.titulo}</h3>
                       <p className="event-card-meta"><span>{formatScheduleLabel(r)}</span><span className="event-meta-sep">·</span><span>{formatCop(Number(r.precio_numero))} por número</span></p>
                     </div>
-                    <button type="button" className="event-card-toggle" aria-label={open ? "Plegar" : "Editar"} onClick={(e)=>{ e.stopPropagation(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ?? "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); }}>
+                    <button type="button" className="event-card-toggle" aria-label={open ? "Plegar" : "Editar"} onClick={(e)=>{ e.stopPropagation(); if (open) { setExpandedEventId(null); setEditing(null); return; } setExpandedEventId(r.id); setEditing(r); setDraft({ ...r, fecha_sorteo: r.fecha_sorteo ? String(r.fecha_sorteo).slice(0, 10) : "", hora_inicio: r.hora_inicio ?? "", hora_fin: r.hora_fin ?? "" }); setPendingImageDeletes([]); setNotice(null); }}>
                       <span>{open ? "Plegar" : "Editar"}</span>
                       <ChevronDown size={16} className={`event-chevron ${open ? "open" : ""}`} />
                     </button>
