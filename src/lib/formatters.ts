@@ -53,7 +53,12 @@ export function getScheduleState(input: { fecha_sorteo?: string | null; hora_ini
   const endHm = /^([01]\d|2[0-3]):([0-5]\d)$/.exec((input.hora_fin ?? "").trim());
   if (!startHm || !endHm) return "sin_horario";
   const today = bogotaNowParts(now);
-  const date = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim()) ? (input.fecha_sorteo as string).trim() : today.date;
+  const hasDate = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim());
+  if (!hasDate) {
+    // Fallback seguro: sin fecha no asumimos que ya cerró antes de tiempo.
+    return "sin_horario";
+  }
+  const date = (input.fecha_sorteo as string).trim();
   const nowKey = `${today.date}T${today.hm}`;
   const startKey = `${date}T${startHm[0]}`;
   const endKey = `${date}T${endHm[0]}`;
@@ -75,8 +80,15 @@ export function formatClosingLabel(input: { fecha_sorteo?: string | null; hora_f
   const end = formatTime12h(input.hora_fin);
   if (!end) return "Cierre por confirmar";
   const today = bogotaNowParts(now).date;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim()) ? (input.fecha_sorteo as string).trim() : "";
-  if (!date || date === today) return `Cierra hoy · ${end}`;
-  const d = formatDateCO(date);
-  return d ? `Hasta ${d} · ${end}` : `Cierra · ${end}`;
+  const hasDate = /^\d{4}-\d{2}-\d{2}$/.test((input.fecha_sorteo ?? "").trim());
+  if (!hasDate) return `Cierra · ${end}`;
+  const date = (input.fecha_sorteo as string).trim();
+  if (date === today) return `Cierra hoy · ${end}`;
+  // mañana (Bogota)
+  const [y, m, d] = today.split("-").map(Number);
+  const tomorrow = new Date(y, m - 1, d + 1);
+  const tomorrowStr = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,"0")}-${String(tomorrow.getDate()).padStart(2,"0")}`;
+  if (date === tomorrowStr) return `Cierra mañana · ${end}`;
+  const label = formatDateCO(date);
+  return label ? `Cierra ${label} · ${end}` : `Cierra · ${end}`;
 }

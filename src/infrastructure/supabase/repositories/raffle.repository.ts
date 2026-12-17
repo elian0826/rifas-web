@@ -8,12 +8,15 @@ function normalizeRaffle(row: Record<string, unknown>): Raffle {
   const tipo_premio = rawTipo === "fisico" ? "fisico" : "dinero";
   const premio_descripcion = typeof row.premio_descripcion === "string" ? row.premio_descripcion : "";
   const reglas_texto = typeof row.reglas_texto === "string" && row.reglas_texto.trim() ? row.reglas_texto : DEFAULT_RULES_TEXT;
+  const rawFecha = row.fecha_sorteo;
+  const fecha_sorteo = typeof rawFecha === "string" && /^d{4}-d{2}-d{2}/.test(rawFecha) ? rawFecha.slice(0, 10) : null;
   return {
     id: String(row.id),
     titulo: String(row.titulo ?? ""),
     tipo_premio,
     premio_descripcion,
     loteria_hora: String(row.loteria_hora ?? ""),
+    fecha_sorteo,
     hora_inicio: typeof row.hora_inicio === "string" ? row.hora_inicio : null,
     hora_fin: typeof row.hora_fin === "string" ? row.hora_fin : null,
     precio_numero: Number(row.precio_numero ?? 0),
